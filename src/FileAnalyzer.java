@@ -2,7 +2,7 @@ import java.io.*;
 import java.util.ArrayList;
 
 
-public class FileAnalzer{
+public class FileAnalyzer{
     //Reads file and puts lines from the file into an arraylist
     public static ArrayList<String> readFile(String fileName){
         ArrayList<String> fileLines = new ArrayList<>();
@@ -22,9 +22,27 @@ public class FileAnalzer{
 
     }
 
-    
-    
+    public int totalWords(ArrayList<String> fileLines){
+
+    int wordCount = 0;
+    for(String line : fileLines){
+        String[] words = line.split("\\s+");
+        wordCount += words.length;
+    }
+
+   return wordCount;
 
 
+}
+
+    public String getUniqueWords(ArrayList<String> fileLines){
+        ArrayList<String> uniqueWords = new ArrayList<>();
+
+        for (String line : fileLines) {
+            
+        }
+
+
+    }
 }
 
