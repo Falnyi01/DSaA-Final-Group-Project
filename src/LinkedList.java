@@ -159,7 +159,7 @@ public class LinkedList<T extends Comparable<? super T>> {
         Node<T> currentNode = head;
 
         while (currentNode != null
-                && (data == null || currentNode.compareTo(data) != 0)) {
+                && (data == null || currentNode.getData().compareTo(data) != 0)) {
             currentNode = currentNode.getNext();
         }
 
