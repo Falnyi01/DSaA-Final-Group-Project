@@ -14,7 +14,7 @@ public class HashMap{
         }  
     }
 
-    public void insertMap(String word){
+    public void insert(String word){
         if (word == null){
             return;
         }
@@ -28,8 +28,60 @@ public class HashMap{
         int bucketIndex = cleanWord.charAt(0) - 'a';
         buckets[bucketIndex].insert(cleanWord);
     }
+
+    public boolean remove(String word){
+        if (word == null){
+            return false;
+        }
+
+        String cleanWord = word.toLowerCase().replaceAll("[^a-z]", "");
+        
+        if (cleanWord.isEmpty()){
+            return false;
+        }
+
+        int bucketIndex = cleanWord.charAt(0) - 'a';
+
+        return buckets[bucketIndex].remove(cleanWord);
+        
+    }
     
+    public boolean search(String word){
+        if (word == null){
+            return false;
+        }
 
+        String cleanWord = word.toLowerCase().replaceAll("[^a-z]", "");
+        
+        if (cleanWord.isEmpty()){
+            return false;
+        }
 
+        int bucketIndex = cleanWord.charAt(0) - 'a';
+
+        return buckets[bucketIndex].search(cleanWord) != null;
+    }
+
+    public int getCount(){
+
+        int count = 0;
+
+        for (LinkedList<String> bucket : buckets) {
+            
+            Node currentNode = bucket.getHead();
+
+            while (currentNode != null){
+                count += currentNode.getCount();
+                currentNode = currentNode.getNext();
+            }
+            
+        }
+
+        return count;
+    }
+
+    public int getBucketCount(){
+        return this.bucketCount;
+    }
     
 }
