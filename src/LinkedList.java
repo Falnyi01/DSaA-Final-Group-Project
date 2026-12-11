@@ -253,5 +253,6 @@ public class LinkedList<T extends Comparable<? super T>> {
             currentNode = currentNode.getNext();
         }
     }
+}
 
 
