@@ -36,7 +36,7 @@ public class FileAnalyzer{
 
     public static ArrayList<String> getUniqueWords(ArrayList<String> fileLines){
         ArrayList<String> uniqueWords = new ArrayList<>();
-//Adds each word if the arraylist does not contain the word.        
+    //Adds each word if the arraylist does not contain the word.        
         for (String line : fileLines) {
             String[] words = line.split("\\s+");
             for (String word : words) {
