@@ -145,7 +145,7 @@ public class HashMap {
             while (currentNode != null){
                 
                 result += number + ". ";
-                result += currentNode.getData() + "count: " + currentNode.getData() + "\n";
+                result += currentNode.getData() + ", count: " + currentNode.getCount() + "\n";
                 number++;
                 currentNode = currentNode.getNext();
 
