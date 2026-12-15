@@ -8,8 +8,8 @@ import java.util.Scanner;
 public class FileAnalyzer {
 
     // The source file and the data structure containing normalized words.
-    File file;
-    HashMap wordMap = new HashMap();
+    private File file;
+    private HashMap wordMap = new HashMap();
 
     /**
      * Creates an analyzer and reads words from a file.
@@ -17,7 +17,7 @@ public class FileAnalyzer {
      * @param path the file path to analyze
      * @throws IllegalArgumentException if the file cannot be found
      */
-    FileAnalyzer(String path) {
+    public FileAnalyzer(String path) {
         readFile(path);
     }
 
