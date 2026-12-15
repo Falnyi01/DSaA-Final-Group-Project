@@ -1,4 +1,3 @@
-import java.util.Objects;
 import java.util.function.Consumer;
 
 public class LinkedList<T extends Comparable<? super T>> {
@@ -173,6 +172,25 @@ public class LinkedList<T extends Comparable<? super T>> {
      */
     public int getSize() {
         return size;
+    }
+
+    /**
+     * Gets the largest count among the nodes in the list.
+     *
+     * @return the largest node count, or 0 if the list is empty
+     */
+    public int getMaxCount() {
+        int maxCount = 0;
+        Node<T> currentNode = head;
+
+        while (currentNode != null) {
+            if (currentNode.getCount() > maxCount) {
+                maxCount = currentNode.getCount();
+            }
+            currentNode = currentNode.getNext();
+        }
+
+        return maxCount;
     }
 
     /**

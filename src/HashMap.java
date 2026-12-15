@@ -1,8 +1,10 @@
 public class HashMap{
 
     private LinkedList<String>[] buckets;
+
     private int bucketCount;
 
+    @SuppressWarnings("unchecked")
     public HashMap(){
 
     buckets = new LinkedList[26];
@@ -14,35 +16,23 @@ public class HashMap{
         }  
     }
 
-    public void insert(String word){
-        if (word == null){
-            return;
-        }
-        
-        String cleanWord = word.toLowerCase().replaceAll("[^a-z]", "");
-        
-        if (cleanWord.isEmpty()){
-            return;
-        }
+    public int hashFunction(String word) {
+        return word.charAt(0) - 'a';
 
-        int bucketIndex = cleanWord.charAt(0) - 'a';
-        buckets[bucketIndex].insert(cleanWord);
+    }
+
+    public void insert(String word){
+
+        int bucketIndex =hashFunction(word);
+
+        buckets[bucketIndex].insert(word);
     }
 
     public boolean remove(String word){
-        if (word == null){
-            return false;
-        }
 
-        String cleanWord = word.toLowerCase().replaceAll("[^a-z]", "");
-        
-        if (cleanWord.isEmpty()){
-            return false;
-        }
+        int bucketIndex = hashFunction(word);
 
-        int bucketIndex = cleanWord.charAt(0) - 'a';
-
-        return buckets[bucketIndex].remove(cleanWord);
+        return buckets[bucketIndex].remove(word);
         
     }
 
@@ -58,11 +48,8 @@ public class HashMap{
             while (currentNode != null){
 
                 if (currentNode.getCount() == 1){
-
                     count++;
-
                     result += count + ". " + currentNode.getData() + "\n";
-
                 }
 
                 currentNode = currentNode.getNext();
@@ -70,9 +57,11 @@ public class HashMap{
 
         }
 
+
+        // If count is 0, return a message indicating no unique words were found
         if (count == 0){
 
-            return "The list is empty";
+            return "No unique words found in the list";
 
         }
 
@@ -85,55 +74,48 @@ public class HashMap{
     }
     
     public boolean search(String word){
-        if (word == null){
-            return false;
-        }
+        int bucketIndex = hashFunction(word);
 
-        String cleanWord = word.toLowerCase().replaceAll("[^a-z]", "");
-        
-        if (cleanWord.isEmpty()){
-            return false;
-        }
-
-        int bucketIndex = cleanWord.charAt(0) - 'a';
-
-        return buckets[bucketIndex].search(cleanWord) != null;
+        return buckets[bucketIndex].search(word) != null;
     }
 
     public String mostFrequent(){
 
         int highestNumber = 0;
-        String highestNode = "";
+        int bucketNum = -1;
+        String result = "";
 
         for (int i = 0; i < 26; i++){  
 
-            Node <String> currentNode = buckets[i].getHead();
-
-            while (currentNode != null){
-
-                if (highestNumber < currentNode.getCount()){
-                    highestNumber = currentNode.getCount();
-                    highestNode = currentNode.getData();
-
-                }
-
-                currentNode = currentNode.getNext();
-
+            if(buckets[i].getMaxCount() > highestNumber) {
+                highestNumber = buckets[i].getMaxCount();
+                bucketNum = i;
             }
-        }
+            
+        } 
 
         if (highestNumber == 0){
             return "The list is empty";
         }
-        else{
-            String result = highestNode + " : " + highestNumber;
+       
+        result += "The most frequently used word(s) in has a count of "
+            + highestNumber + ":\n";
 
-            return result;
+
+        // Return all words with the highest frequency
+        for (int i = 0; i < bucketCount; i++) {
+            Node<String> currentNode = buckets[i].getHead();
+
+            while (currentNode != null) {
+                if (currentNode.getCount() == highestNumber) {
+                    result += currentNode.getData() + "\n";
+                }
+
+                currentNode = currentNode.getNext();
+            }
         }
-    }
 
-    public String mostNFrequent(){
-        return "test";
+        return result;
     }
 
     public String alphabeticalOrder(){
@@ -177,7 +159,6 @@ public class HashMap{
     }
 
     public int getBucketCount(){
-
         return this.bucketCount;
 
     }
