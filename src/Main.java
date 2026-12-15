@@ -75,9 +75,13 @@ public class Main {
                 case 3 ->
                     System.out.println(analyzer.mostFrequent());
 
-                case 4 ->
-                    System.out.println("Total word count: "
-                            + analyzer.totalWords());
+                case 4 -> {
+
+                    int count = analyzer.totalWords();
+
+                    System.out.println((count == 0) ? "File is empty" 
+                        : "Total word count: " + count);
+                }
 
                 case 5 ->
                     System.out.println("=============== Unique Words ===============\n"

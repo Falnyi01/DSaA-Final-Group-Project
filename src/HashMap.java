@@ -109,7 +109,7 @@ public class HashMap {
         } 
 
         if (highestNumber == 0){
-            return "The list is empty";
+            return "The file is empty";
         }
        
         result += "The most frequently used word(s) in has a count of "
