@@ -1,26 +1,68 @@
 import java.io.*;
 import java.util.ArrayList;
-
+import java.util.Scanner;
 
 
 public class FileAnalyzer{
-    //Reads file and puts lines from the file into an arraylist
-    public static ArrayList<String> readFile(String fileName){
-        ArrayList<String> fileLines = new ArrayList<>();
-        try(BufferedReader br = new BufferedReader(new FileReader(fileName))) {
-            String line;
-            while((line = br.readLine()) != null ){
-                fileLines.add(line);
-            }
-        } catch (IOException e) {
-           System.out.println("Error reading file");
-        }
 
-     return fileLines;
+    File file;
+    HashMap wordMap = new HashMap();
 
+
+    /**
+Creates an analyzer and reads words from a file.
+     *
+@param path the file path to analyze
+     */
+    FileAnalyzer(String path) {
+        readFile(path);
     }
 
-    public static int totalWords(ArrayList<String> fileLines){
+
+    /**
+Reads the file and inserts normalized words into the tree.
+     *
+@param path the file path to read
+     */
+    public void readFile(String path) {
+
+
+        try {
+            file = new File(path);
+            Scanner reader = new Scanner(file);
+
+
+            while (reader.hasNextLine()) {
+                String line = reader.nextLine();
+
+
+                // Split words around characters outside the alphabet.
+                String[] words =
+                        line.toLowerCase().split("[^a-z]+");
+
+
+                // Add words to tree
+                for(int i = 0; i < words.length; i++) {
+                    if (!words[i].isEmpty())
+                        wordMap.insert(words[i]);
+                }
+            }
+
+
+            reader.close();
+
+
+        } catch (
+                FileNotFoundException e) {
+            System.out.println("File not found.");
+        }
+    }
+    
+    
+
+
+
+    public int totalWords(ArrayList<String> fileLines){
     //put line into words array and split by each space. 
     int wordCount = 0;
     for(String line : fileLines){
@@ -34,7 +76,7 @@ public class FileAnalyzer{
 
 }
 
-    public static ArrayList<String> getUniqueWords(ArrayList<String> fileLines){
+    public ArrayList<String> getUniqueWords(ArrayList<String> fileLines){
         ArrayList<String> uniqueWords = new ArrayList<>();
     //Adds each word if the arraylist does not contain the word.        
         for (String line : fileLines) {
