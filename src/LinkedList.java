@@ -1,9 +1,14 @@
-import java.util.Objects;
 import java.util.function.Consumer;
 
+/**
+ * Stores comparable values in a sorted doubly linked list.
+ * Equal values share a node whose count tracks the number of occurrences.
+ *
+ * @param <T> the type of values stored in the list
+ */
 public class LinkedList<T extends Comparable<? super T>> {
 
-    // Initializing variable
+    // Track the ends and the number of distinct values in the list.
     private Node<T> head;
     private Node<T> tail;
     private int size;
@@ -173,6 +178,25 @@ public class LinkedList<T extends Comparable<? super T>> {
      */
     public int getSize() {
         return size;
+    }
+
+    /**
+     * Gets the largest count among the nodes in the list.
+     *
+     * @return the largest node count, or 0 if the list is empty
+     */
+    public int getMaxCount() {
+        int maxCount = 0;
+        Node<T> currentNode = head;
+
+        while (currentNode != null) {
+            if (currentNode.getCount() > maxCount) {
+                maxCount = currentNode.getCount();
+            }
+            currentNode = currentNode.getNext();
+        }
+
+        return maxCount;
     }
 
     /**

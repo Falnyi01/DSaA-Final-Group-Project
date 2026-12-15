@@ -1,142 +1,143 @@
-public class HashMap{
+/**
+ * Provides a simple alphabet-based hash map for storing lowercase words.
+ * Words are distributed across 26 buckets according to their first letter.
+ */
+public class HashMap {
 
+    // Each bucket is a sorted linked list of words beginning with one letter.
     private LinkedList<String>[] buckets;
-    private int bucketCount;
 
-    public HashMap(){
+    private final int bucketCount;
 
-    buckets = new LinkedList[26];
+    /**
+     * Creates 26 empty buckets, one for each lowercase letter.
+     */
+    @SuppressWarnings("unchecked")
+    public HashMap() {
+        buckets = new LinkedList[26];
+        this.bucketCount = 26;
 
-    this.bucketCount = 26;
-
-    for (int i=0; i < 26; i++){
-        buckets[i] = new LinkedList<String>();
+        for (int i = 0; i < 26; i++) {
+            buckets[i] = new LinkedList<String>();
         }  
     }
 
-    public void insert(String word){
-        if (word == null){
-            return;
-        }
-        
-        String cleanWord = word.toLowerCase().replaceAll("[^a-z]", "");
-        
-        if (cleanWord.isEmpty()){
-            return;
-        }
-
-        int bucketIndex = cleanWord.charAt(0) - 'a';
-        buckets[bucketIndex].insert(cleanWord);
+    /**
+     * Calculates the bucket for a word from its first letter.
+     *
+     * @param word the lowercase word to hash
+     * @return an index between 0 and 25
+     */
+    public int hashFunction(String word) {
+        return word.charAt(0) - 'a';
     }
 
-    public boolean remove(String word){
-        if (word == null){
-            return false;
-        }
-
-        String cleanWord = word.toLowerCase().replaceAll("[^a-z]", "");
-        
-        if (cleanWord.isEmpty()){
-            return false;
-        }
-
-        int bucketIndex = cleanWord.charAt(0) - 'a';
-
-        return buckets[bucketIndex].remove(cleanWord);
-        
+    /**
+     * Inserts a word into the bucket selected by its first letter.
+     *
+     * @param word the word to insert
+     */
+    public void insert(String word) {
+        int bucketIndex =hashFunction(word);
+        buckets[bucketIndex].insert(word);
     }
 
-    public String uniqueWords(){
+    /**
+     * Removes one occurrence of a word.
+     *
+     * @param word the word to remove
+     * @return true if the word was found and removed; false otherwise
+     */
+    public boolean remove(String word) {
+        int bucketIndex = hashFunction(word);
+        return buckets[bucketIndex].remove(word);
+    }
 
+    /**
+     * Builds a numbered list of words that occur exactly once.
+     *
+     * @return the unique-word report
+     */
+    public String uniqueWords() {
         int count = 0;
         String result = "";
 
         for (int i = 0; i < 26; i++){  
-
             Node <String> currentNode = buckets[i].getHead();
 
             while (currentNode != null){
-
                 if (currentNode.getCount() == 1){
-
                     count++;
-
                     result += count + ". " + currentNode.getData() + "\n";
-
                 }
-
                 currentNode = currentNode.getNext();
             }
-
         }
 
+        // If count is 0, return a message indicating no unique words were found
         if (count == 0){
-
-            return "The list is empty";
-
-        }
-
-        else{
-
+            return "No unique words found in the list";
+        } else {
             return result;
-
         }
-
     }
     
-    public boolean search(String word){
-        if (word == null){
-            return false;
-        }
-
-        String cleanWord = word.toLowerCase().replaceAll("[^a-z]", "");
-        
-        if (cleanWord.isEmpty()){
-            return false;
-        }
-
-        int bucketIndex = cleanWord.charAt(0) - 'a';
-
-        return buckets[bucketIndex].search(cleanWord) != null;
+    /**
+     * Checks whether a word is present.
+     *
+     * @param word the word to search for
+     * @return true if the word exists; false otherwise
+     */
+    public boolean search(String word) {
+        int bucketIndex = hashFunction(word);
+        return buckets[bucketIndex].search(word) != null;
     }
 
-    public String mostFrequent(){
-
+    /**
+     * Builds a report containing every word with the highest frequency.
+     *
+     * @return the most-frequent-word report
+     */
+    public String mostFrequent() {
         int highestNumber = 0;
-        String highestNode = "";
+        String result = "";
 
         for (int i = 0; i < 26; i++){  
-
-            Node <String> currentNode = buckets[i].getHead();
-
-            while (currentNode != null){
-
-                if (highestNumber < currentNode.getCount()){
-                    highestNumber = currentNode.getCount();
-                    highestNode = currentNode.getData();
-
-                }
-
-                currentNode = currentNode.getNext();
-
+            if(buckets[i].getMaxCount() > highestNumber) {
+                highestNumber = buckets[i].getMaxCount();
             }
-        }
+        } 
 
         if (highestNumber == 0){
             return "The list is empty";
         }
-        else{
-            String result = highestNode + " : " + highestNumber;
+       
+        result += "The most frequently used word(s) in has a count of "
+            + highestNumber + ":\n";
 
-            return result;
+
+        // Return all words with the highest frequency
+        for (int i = 0; i < bucketCount; i++) {
+            Node<String> currentNode = buckets[i].getHead();
+
+            while (currentNode != null) {
+                if (currentNode.getCount() == highestNumber) {
+                    result += currentNode.getData() + "\n";
+                }
+
+                currentNode = currentNode.getNext();
+            }
         }
+
+        return result;
     }
 
-    public String mostNFrequent(){
-        return "test";
-    }
-
-    public String alphabeticalOrder(){
+    /**
+     * Builds a numbered report of all stored words in alphabetical order.
+     *
+     * @return the alphabetically ordered word report
+     */
+    public String alphabeticalOrder() {
         String result = "";
         int number = 1;
         for (int i = 0; i < 26; i++){   
@@ -144,7 +145,7 @@ public class HashMap{
             while (currentNode != null){
                 
                 result += number + ". ";
-                result += currentNode.getData() + "\n";
+                result += currentNode.getData() + "count: " + currentNode.getData() + "\n";
                 number++;
                 currentNode = currentNode.getNext();
 
@@ -154,32 +155,31 @@ public class HashMap{
         return result;
     }
 
-    public int getCount(){
-
+    /**
+     * Counts all word occurrences stored across every bucket.
+     *
+     * @return the total occurrence count
+     */
+    public int getCount() {
         int count = 0;
 
         for (LinkedList<String> bucket : buckets) {
-            
             Node currentNode = bucket.getHead();
 
             while (currentNode != null){
-
                 count += currentNode.getCount();
-
                 currentNode = currentNode.getNext();
-
             }
-            
         }
-
         return count;
-
     }
 
-    public int getBucketCount(){
-
+    /**
+     * Returns the number of hash buckets.
+     *
+     * @return the bucket count
+     */
+    public int getBucketCount() {
         return this.bucketCount;
-
     }
-    
 }

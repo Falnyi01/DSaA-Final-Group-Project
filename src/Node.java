@@ -1,6 +1,7 @@
-/*
+/**
  * Represents a node in a doubly linked list.
  * Stores data and references to the next and previous nodes.
+ * The count represents how many times equal data has been inserted.
  *
  * @param <T> the type of data stored in the node
  */
@@ -52,7 +53,7 @@ public class Node<T extends Comparable<? super T>> implements Comparable<Node<T>
     }
 
     /**
-     * Returns the count of the count.
+     * Returns how many times this node's data occurs.
      *
      * @return the count
      */
@@ -61,9 +62,9 @@ public class Node<T extends Comparable<? super T>> implements Comparable<Node<T>
     }
 
     /**
-     * Sets the count of the data
+     * Sets the occurrence count for this node's data.
      *
-     * @param count the new data
+     * @param count the new occurrence count
      */
     public void setCount(int count) {
         this.count = count;

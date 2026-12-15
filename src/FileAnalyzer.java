@@ -2,123 +2,99 @@ import java.io.*;
 import java.util.ArrayList;
 import java.util.Scanner;
 
+/**
+ * Reads a text file and provides word-frequency and ordering operations.
+ */
+public class FileAnalyzer {
 
-public class FileAnalyzer{
-
+    // The source file and the data structure containing normalized words.
     File file;
     HashMap wordMap = new HashMap();
 
-
     /**
-Creates an analyzer and reads words from a file.
+     * Creates an analyzer and reads words from a file.
      *
-@param path the file path to analyze
+     * @param path the file path to analyze
+     * @throws IllegalArgumentException if the file cannot be found
      */
     FileAnalyzer(String path) {
         readFile(path);
     }
 
-
     /**
-Reads the file and inserts normalized words into the tree.
+     * Reads the file and inserts normalized alphabetic words into the hash map.
      *
-@param path the file path to read
+     * @param path the file path to read
+     * @throws IllegalArgumentException if the file cannot be found
      */
-    public void readFile(String path) {
-
-
+    private void readFile(String path) {
         try {
             file = new File(path);
             Scanner reader = new Scanner(file);
 
-
             while (reader.hasNextLine()) {
                 String line = reader.nextLine();
-
 
                 // Split words around characters outside the alphabet.
                 String[] words =
                         line.toLowerCase().split("[^a-z]+");
 
-
-                // Add words to tree
-                for(int i = 0; i < words.length; i++) {
-                    if (!words[i].isEmpty())
-                        wordMap.insert(words[i]);
+                // Add words to hashmap, ignoring empty strings.
+                for (String word : words) {
+                    if (!word.isEmpty()) {
+                        wordMap.insert(word);
+                    }
                 }
             }
-
 
             reader.close();
-
-
-        } catch (
-                FileNotFoundException e) {
-            System.out.println("File not found.");
+        } catch (FileNotFoundException e) {
+            throw new IllegalArgumentException("File not found.", e);
         }
     }
-    
-    
 
-
-
-    public int totalWords(ArrayList<String> fileLines){
-    //put line into words array and split by each space. 
-    int wordCount = 0;
-    for(String line : fileLines){
-        String[] words = line.split("\\s+");
-        //Counts each word
-        wordCount += words.length;
+    /**
+     * Returns the total number of word occurrences in the file.
+     *
+     * @return the total word count
+     */
+    public int totalWords() {
+        return wordMap.getCount();
     }
 
-   return wordCount;
+    /**
+     * Prints the words that occur only once.
+     *
+     * @param fileLines unused list retained for compatibility
+     */
+    public void getUniqueWords(ArrayList<String> fileLines) {
+        System.out.println(wordMap.uniqueWords());
+    }
 
+    /**
+     * Returns words in alphabetical bucket and insertion order.
+     *
+     * @return the alphabetical word report
+     */
+    public String alphabeticalOrder() {
+        return wordMap.alphabeticalOrder();
+    }
 
+    /**
+     * Returns words having the greatest frequency.
+     *
+     * @return the most-frequent-word report
+     */
+    public String mostFrequent() {
+        return wordMap.mostFrequent();
+    }
+
+    /**
+     * Returns words that occur exactly once.
+     *
+     * @return the unique-word report
+     */
+    public String uniqueWords() {
+        return wordMap.uniqueWords();
+    }
 }
-
-    public ArrayList<String> getUniqueWords(ArrayList<String> fileLines){
-        ArrayList<String> uniqueWords = new ArrayList<>();
-    //Adds each word if the arraylist does not contain the word.        
-        for (String line : fileLines) {
-            String[] words = line.split("\\s+");
-            for (String word : words) {
-                word = word.toLowerCase().replaceAll("[^a-z]", "");
-                if(!uniqueWords.contains(word)){
-                uniqueWords.add(word);
-                }
-            }
-        }
-        return uniqueWords;
-
-    }
-
-
-/*   public String mostFrequentWords(ArrayList<String> fileLines){
-        
-        int maxValue = 0;
-        String[] topThreeWords = new String[3];
-
-// Goes through lines to add words and frequency to HashMap
-        for (String line : fileLines) {
-            String[] words = line.split("\\s+");
-            for (String word : words) {
-                cleanWord(word);
-                if(){
-                    
-                }
-                else{
-                    
-                }
-            }
-        }
-
-
-    }
-*/
-    private String cleanWord(String word){
-        return word.toLowerCase().replaceAll("[^a-z]", "");
-    }
-
-
-}
-

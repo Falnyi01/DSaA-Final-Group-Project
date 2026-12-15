@@ -1,93 +1,101 @@
-import java.util.ArrayList;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.util.Scanner;
-public class Main{
 
+/**
+ * Entry point for the word-analysis console application.
+ */
+public class Main {
+
+    /**
+     * Prompts for a file, displays a menu, and executes the selected analysis.
+     *
+     * @param args command-line arguments (not used)
+     */
     public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        String path;
+ 
+        // Read the source file path before initializing the analyzer.
+        System.out.print("Please enter the absolute file path: ");
+        path = scanner.nextLine();
 
-        ArrayList<String> mywords = FileAnalyzer.readFile("src\\test.txt");
-        ArrayList<String> myUniqueWords = FileAnalyzer.getUniqueWords(mywords);
-        HashMap testMap = new HashMap();
-        
-        for (String line : mywords) {
-            System.out.println(line);
-            String[] word = line.split("\\s+");
-            for (String words : word){
-                testMap.insert(words);
-            }
+        System.out.println(new java.io.File(path).getAbsolutePath());
+        FileAnalyzer analyzer;
+
+        // Stop with a clear message if the path cannot be opened.
+        try {
+            analyzer = new FileAnalyzer(path);
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+            scanner.close();
+            return;
         }
-        
 
-        Scanner sc = new Scanner(System.in);
         int choice = 0;
 
-        while (choice != 7){
-        System.out.println("=============== MENU ===============");
-        System.out.println("1. Display original file");
-        System.out.println("2. Display words in alphabetical order");
-        System.out.println("3. Display the most frequent word");
-        System.out.println("4. Display top N most frequent words");
-        System.out.println("5. Display total word count");
-        System.out.println("6. Display total unique word count");
-        System.out.println("7. Exit");
+        // Continue until the user chooses to exit.
+        while (choice != 6) {
+            System.out.println("=============== MENU ===============");
+            System.out.println("1. Display original file");
+            System.out.println("2. Display words in alphabetical order");
+            System.out.println("3. Display the most frequent word(s)");
+            System.out.println("4. Display total word count");
+            System.out.println("5. Display unique words");
+            System.out.println("6. Exit");
 
-        System.out.println("Please enter a number for your menu");
-        choice = sc.nextInt();
-        
-        switch(choice){
-            case 1 ->
-                System.out.println(FileAnalyzer.totalWords(mywords));
-            case 2 ->
-                System.out.println("=============== Alphabetical Order ===============\n" 
-                + testMap.alphabeticalOrder());
-            case 3 ->
-                System.out.println("The most frequently used word in the file is...\n" 
-                + testMap.mostFrequent());
-            case 4 ->
-                System.out.println(testMap.mostNFrequent());
-            case 5 ->
-                System.out.println("The total word count in the file is...\n"
-                 + FileAnalyzer.totalWords(mywords));
-            case 6 ->
-                System.out.println("=============== Unique Words ===============\n" 
-                + testMap.uniqueWords());
-            default ->
-                System.out.println("Invalid selection. Please enter a number between 1 and 7.");
+            System.out.print("Please enter a menu number: ");
+
+            if (!scanner.hasNextInt()) {
+                System.out.println("Invalid input.");
+                scanner.nextLine();
+                continue;
+            }
+
+            choice = scanner.nextInt();
+            scanner.nextLine();
+
+            switch (choice) {
+
+                case 1 -> {
+                    System.out.println("=============== Original File ===============");
+
+                    try {
+                        System.out.println(Files.readString(Paths.get(path)));
+                    } catch (IOException e) {
+                        System.out.println("Unable to read file.");
+                    }
+                }
+
+                case 2 ->
+                    System.out.println("=============== Alphabetical Order ===============\n"
+                            + analyzer.alphabeticalOrder());
+
+                case 3 ->
+                    System.out.println(analyzer.mostFrequent());
+
+                case 4 ->
+                    System.out.println("Total word count: "
+                            + analyzer.totalWords());
+
+                case 5 ->
+                    System.out.println("=============== Unique Words ===============\n"
+                            + analyzer.uniqueWords());
+
+                case 6 ->
+                    System.out.println("Exiting program...");
+
+                default ->
+                    System.out.println("Invalid selection. Enter a number between 1 and 6.");
+            }
+
+            if (choice != 6) {
+                System.out.println("\nPress Enter to continue...");
+                scanner.nextLine();
+            }
         }
-        
-        System.out.println("Press any button to continue...");
-        sc.nextLine();
-        sc.nextLine();
-        }
 
-        
-
-
-
-
-
-
-
-
-    
-
-        System.out.println(FileAnalyzer.totalWords(mywords));
-        System.out.println();
-        
-        for (String word : myUniqueWords) {
-            System.out.print(word);
-            System.out.print(" ");
-        }
-
-        System.out.println(FileAnalyzer.totalWords(myUniqueWords));
-
-        System.out.println(testMap.alphabeticalOrder());
-
-
-
-
-
-
-
+        scanner.close();
     }
-
 }
