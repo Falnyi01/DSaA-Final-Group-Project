@@ -1,8 +1,14 @@
 import java.util.function.Consumer;
 
+/**
+ * Stores comparable values in a sorted doubly linked list.
+ * Equal values share a node whose count tracks the number of occurrences.
+ *
+ * @param <T> the type of values stored in the list
+ */
 public class LinkedList<T extends Comparable<? super T>> {
 
-    // Initializing variable
+    // Track the ends and the number of distinct values in the list.
     private Node<T> head;
     private Node<T> tail;
     private int size;

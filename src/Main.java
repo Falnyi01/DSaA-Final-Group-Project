@@ -3,23 +3,28 @@ import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.Scanner;
 
+/**
+ * Entry point for the word-analysis console application.
+ */
 public class Main {
 
+    /**
+     * Prompts for a file, displays a menu, and executes the selected analysis.
+     *
+     * @param args command-line arguments (not used)
+     */
     public static void main(String[] args) {
-
         Scanner scanner = new Scanner(System.in);
-
-        // Hardcoded file path for testing
-        String path = "C:\\Users\\bitru\\GitHub\\DSaA-Final-Group-Project\\test.txt";
-        
-
-        // allow user input later
-        // System.out.print("Enter the file path: ");
-        // path = sc.nextLine();
+        String path;
+ 
+        // Read the source file path before initializing the analyzer.
+        System.out.print("Please enter the absolute file path: ");
+        path = scanner.nextLine();
 
         System.out.println(new java.io.File(path).getAbsolutePath());
         FileAnalyzer analyzer;
 
+        // Stop with a clear message if the path cannot be opened.
         try {
             analyzer = new FileAnalyzer(path);
         } catch (IllegalArgumentException e) {
@@ -30,8 +35,8 @@ public class Main {
 
         int choice = 0;
 
+        // Continue until the user chooses to exit.
         while (choice != 6) {
-
             System.out.println("=============== MENU ===============");
             System.out.println("1. Display original file");
             System.out.println("2. Display words in alphabetical order");
